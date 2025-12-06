@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Shahriar Mannan Prottoy - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .certificate-card img {
+            width: 100%;
+            border-radius: 10px;
+            height: 120px;
+            object-fit: cover;
+            margin-bottom: 1rem;
+             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+             transition: transform 0.3s;
+        }
+
+        .certificate-card:hover img {
+            transform: scale(1.05);
+        }
+
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-100px) translateX(50px); }
+            50% { transform: translateY(-50px) translateX(-50px); }
+            75% { transform: translateY(-150px) translateX(100px); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #764ba2;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            z-index: 1;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            margin-bottom: 2rem;
+            animation: heroProfileFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes heroProfileFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .university {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 1rem;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Section Styles */
+        section {
+            position: relative;
+            padding: 5rem 5%;
+            z-index: 1;
+        }
+
+        .section-white {
+            background: white;
+        }
+
+        .section-light {
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #667eea;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: #764ba2;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .profile-section {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid #667eea;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: profileFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes profileFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .personal-info {
+            margin-top: 2rem;
+            text-align: left;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .personal-info p {
+            margin-bottom: 0.8rem;
+            color: #555;
+        }
+
+        .personal-info strong {
+            color: #667eea;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #555;
+            text-align: justify;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 150px;
+            transition: transform 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-box .number {
+            font-size: 2.5rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .stat-box .label {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* Publications Grid */
+        .publications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .publication-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-left: 4px solid #667eea;
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .publication-card:nth-child(1) { animation-delay: 0.1s; }
+        .publication-card:nth-child(2) { animation-delay: 0.2s; }
+        .publication-card:nth-child(3) { animation-delay: 0.3s; }
+        .publication-card:nth-child(4) { animation-delay: 0.4s; }
+        .publication-card:nth-child(5) { animation-delay: 0.5s; }
+        .publication-card:nth-child(6) { animation-delay: 0.6s; }
+        .publication-card:nth-child(7) { animation-delay: 0.7s; }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .publication-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .publication-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: #764ba2;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .project-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .project-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 3rem;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .project-highlight h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-highlight .trophy {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Certificates Section */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .certificate-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .certificate-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .certificate-card h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .certificate-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .skill-tag {
+            padding: 0.8rem 1.5rem;
+            background: #667eea;
+            color: white;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .skill-tag:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #764ba2;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-profile-image {
+                width: 140px;
+                height: 140px;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .publications-grid, .projects-grid, .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-image {
+                width: 220px;
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#skills">Skills</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <img src="profile.jpg" alt="Profile Picture" class="hero-profile-image">
+            <h1>Md Shahriar Mannan Prottoy</h1>
+            <p class="subtitle">Student</p>
+            <p class="university">Daffodil International University</p>
+            <h2>ML Researcher & Computer Science & Engineering Student</h2>
+            <p>A keen student driven by enthusiasm to be intertwined with Technology Innovations. I approach software development analytically and creatively, excelling in the Computer Science and Engineering field by working diligently with maximum commitment, idealizing my idea of perfect work eminent personality.</p>
+            <a href="#publications" class="cta-button">View My Research</a>
+        </div>
+    </section>
+
+    <section id="about" class="section-white">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="profile-section">
+                    <img src="profile.jpg" alt="Profile Picture" class="profile-image">
+                    <div class="personal-info">
+                        <p><strong>Name:</strong> Md Shahriar Mannan Prottoy</p>
+                        <p><strong>Date of Birth:</strong> 05-10-2002</p>
+                        <p><strong>Religion:</strong> Islam</p>
+                        <p><strong>Nationality:</strong> Bangladeshi</p>
+                        <p><strong>Contact:</strong> (+880) 1308911960</p>
+                        <p><strong>Address:</strong> Netrokona, Mymenshing, Bangladesh</p>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <p>Hi, I am Shahriar Mannan Prottoy, a very keen student who is currently studying Computer Science and Engineering at Daffodil International University driven by an enthusiasm to be intertwined with Technology Innovations in the journey.</p>
+                    <p>Dive into the nitty-gritties with a curious zeal and an itch for problem-solving, that is how I approach software development. As an analytical mind when you care about something, it should look good — minded person, I get as creative as the project allows without compromising its structure.</p>
+                    <p>Apart from my academic role, I also participate in extracurricular activities to enhance my leadership skills and make a difference in the Computer Science and Engineering field by excelling, working diligently with maximum commitment, idealizing my idea of perfect work eminent personality.</p>
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="number">7+</div>
+                            <div class="label">Research Papers</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="number">2026</div>
+                            <div class="label">Expected Grad</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="number">10+</div>
+                            <div class="label">Certifications</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="publications" class="section-light">
+        <div class="container">
+            <h2>Research Publications</h2>
+            <div class="publications-grid">
+                <div class="publication-card">
+                    <h3>Improving Early Alzheimer's Disease Diagnosis Using Machine Learning on Clinical and Demographic Data</h3>
+                    <span class="badge">Accepted</span>
+                </div>
+                <div class="publication-card">
+                    <h3>Predicting Cardiovascular Disease Risk Using Machine Learning Models: A Comprehensive Evaluation of Clinical and ECG Data</h3>
+                    <span class="badge">Accepted</span>
+                </div>
+                <div class="publication-card">
+                    <h3>Lightweight Convolutional Networks and Explainable AI for Real-Time and Interpretable Tea Leaf Disease Detection</h3>
+                    <span class="badge">Accepted</span>
+                </div>
+                <div class="publication-card">
+                    <h3>A Comprehensive Study on Deep Learning Architectures for Robust Object Identification in UAV-based Thermal Imaging</h3>
+                    <span class="badge">Accepted</span>
+                </div>
+                <div class="publication-card">
+                    <h3>CancerGuard: A Deep Learning Approach to Lung Cancer Detection</h3>
+                    <span class="badge">Accepted</span>
+                </div>
+                <div class="publication-card">
+                    <h3>Automated Lemon Leaf Detection With CNN for Smart Agriculture</h3>
+                    <span class="badge">Accepted</span>
+                </div>
+                <div class="publication-card">
+                    <h3>Attention-Based Hybrid ViT-ResNet Model for Bangladeshi Mango Classification</h3>
+                    <span class="badge">Accepted</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section-white">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            
+            <div class="project-highlight">
+                <div class="trophy">🏆</div>
+                <img src="award.jpg" alt="NASA Award Certificate" class="award-image">
+
+                <h3>NASA Space App Challenge 2025</h3>
+                <p style="font-size: 1.3rem; margin-top: 1rem;">National Round Champion</p>
+                <p style="margin-top: 1rem; opacity: 0.9;">Winner of the prestigious NASA Space App Challenge 2025 National Round, demonstrating innovation and excellence in space technology applications.</p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Lumisafe</h3>
+                    <p>A mobile app offering users personalized insights on solar activity and climate. Using NASA's Earth observation data and AI, it provides real-time solar updates, tailored weather forecasts, climate projections, emergency alerts, health tips, and interactive visuals, helping users make informed, proactive decisions for solar and climate-related events.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Arduino Powered Rapid Response Robotics</h3>
+                    <p>A mobile-controlled car designed for emergency rescue operations in high-risk zones of earthquakes and fires in Bangladesh. The proposed solution offers an Arduino-based rapid response car for emergency rescue missions, targeting to increase the efficiency of rescue operations.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Revive the Lives</h3>
+                    <p>A community-centric initiative aimed at revitalizing urban spaces. By providing affordable co-working spaces, we empower individuals and communities through digital empowerment, job and entrepreneurial opportunities, and fostering economic growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates" class="section-light">
+        <div class="container">
+            <h2>Certifications & Achievements</h2>
+            <div class="certificates-grid">
+                <div class="certificate-card">
+                    <img src="cert1.jpg" alt="Engineering Summit 2023 Certificate">
+                    <h4>Engineering Summit 2023</h4>
+                    <p>Certificate of Participation</p>
+                </div>
+                <div class="certificate-card">
+                    <img src="cert2.jpg" alt="Quiz on Basics of Computer Science">
+                    <h4>Quiz on Basics of Computer Science</h4>
+                    <p>Certificate of Participation - Sahrdaya College</p>
+                </div>
+                <div class="certificate-card">
+                    <img src="cert3.png" alt="First Aid Training">
+                    <h4>First Aid Training</h4>
+                    <p>Bangladesh Red Crescent Society</p>
+                </div>
+                <div class="certificate-card">
+                    <img src="cert4.png" alt="First Aid Training">
+                    <h4>Filipino Arts, Stories, And Traditions</h4>
+                    <p>Certificate of Participation</p>
+                </div>
+                <div class="certificate-card">
+                    <img src="cert5.png" alt="AR/VR & Game Development Skill">
+                    <h4>AR/VR & Game Development Skill</h4>
+                    <p>Certificate of Completion - Daffodil</p>
+                </div>
+                <div class="certificate-card">
+                    <img src="cert6.png" alt="Object Oriented Programming">
+                    <h4>Object Oriented Programming</h4>
+                    <p>Certificate of Achievement - go-edu</p>
+                </div>
+                <div class="certificate-card">
+                    <img src="cert7.png" alt="AI for Hill Climbing Algorithm">
+                    <h4>AI for Hill Climbing Algorithm</h4>
+                    <p>Certificate of Achievement - go-edu</p>
+                </div>
+                <div class="certificate-card">
+                    <img src="cert8.png" alt="Basic Artificial Intelligence">
+                    <h4>Basic Artificial Intelligence</h4>
+                    <p>Certificate of Completion - 10 Minute School</p>
+                </div>
+                <div class="certificate-card">
+                    <img src="cert9.png" alt="Voice of Freedom">
+                    <h4>Voice of Freedom</h4>
+                    <p>Certificate of Participation</p>
+                </div>
+                <div class="certificate-card">
+                    <img src="cert10.png" alt="Web Accessibility Training">
+                    <h4>Web Accessibility Training</h4>
+                    <p>Certificate of Completion - UNICEF</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section-white">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-tag">Machine Learning</div>
+                <div class="skill-tag">Deep Learning</div>
+                <div class="skill-tag">Computer Vision</div>
+                <div class="skill-tag">Neural Networks</div>
+                <div class="skill-tag">PyTorch</div>
+                <div class="skill-tag">TensorFlow</div>
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">CNN</div>
+                <div class="skill-tag">ViT</div>
+                <div class="skill-tag">ResNet</div>
+                <div class="skill-tag">Data Science</div>
+                <div class="skill-tag">Healthcare AI</div>
+                <div class="skill-tag">Smart Agriculture</div>
+                <div class="skill-tag">Arduino</div>
+                <div class="skill-tag">IoT</div>
+                <div class="skill-tag">Research</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Md Shahriar Mannan Prottoy. All rights reserved.</p>
+        <p style="margin-top: 1rem;">
+            <a href="prottoy2205101490@diu.edu.bd">Email</a>
+            <a href="https://www.linkedin.com/in/md-shahriar-mannan-prottoy-600b73260/">LinkedIn</a>
+            <a href="https://github.com/prottoy2205101490">GitHub</a>
+            <a href="https://orcid.org/my-orcid?orcid=0009-0000-4355-3236">Orchid</a>
+        </p>
+    </footer>
+
+    <script>
+        // Generate animated particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 50 + 10 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.publication-card, .stat-box, .project-card, .certificate-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
